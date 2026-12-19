@@ -20,9 +20,9 @@ export interface IConfig {
 
 export const defaultConfig: IConfig = {
     oracle: {
-        connectString: "localhost:1521/ORCLPDB1",
-        password: "m2o",
-        user: "m2o"
+        connectString: process.env.ORACLE_CONNECT_STRING || "localhost:1521/ORCLPDB1",
+        password: process.env.ORACLE_PWD || "",
+        user: process.env.ORACLE_USER || "m2o"
     },
     mongo: {
         url: "mongodb://localhost:27017/?readPreference=secondary",
